@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollegeAdda.in — Find, Compare, Apply</title>
+  <meta name="description" content="CollegeAdda.in helps students find, compare and apply to colleges, courses and universities." />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue:#123b76;--blue2:#0b2d5c;--orange:#ff7a22;--text:#172033;--muted:#687386;--bg:#f7f9fc;--border:#e6eaf0}
+    body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.45}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,92%);margin:auto}
+    header{height:72px;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:20}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--blue);font-size:20px;white-space:nowrap}
+    .logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#ffad62);display:grid;place-items:center;color:#fff;font-size:21px}
+    .logo small{display:block;font-size:9px;color:#697386;font-weight:600;letter-spacing:.3px}
+    nav{display:flex;gap:22px;font-size:13px;font-weight:600;align-items:center}
+    nav a:hover{color:var(--orange)}
+    .nav-actions{display:flex;gap:10px}
+    .btn{border:1px solid #d8deea;border-radius:8px;padding:10px 15px;background:#fff;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+    .btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+    .hero{background:linear-gradient(135deg,#f7fbff,#fff7f0);padding:58px 0 35px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+    .eyebrow{color:var(--orange);font-weight:800;font-size:13px;margin-bottom:10px}
+    h1{font-size:48px;line-height:1.08;letter-spacing:-1.5px;margin-bottom:16px}
+    h1 span{color:var(--blue)}
+    .hero p{color:var(--muted);max-width:560px;margin-bottom:25px;font-size:16px}
+    .search-box{background:#fff;border:1px solid var(--border);box-shadow:0 14px 40px #173c7614;border-radius:14px;padding:15px}
+    .tabs{display:flex;gap:5px;margin-bottom:12px}
+    .tab{padding:9px 13px;border:0;background:#fff;border-radius:8px;font-weight:700;color:#596477;cursor:pointer}
+    .tab.active{background:#eef5ff;color:var(--blue)}
+    .search-row{display:flex;gap:10px}
+    .search-row input{flex:1;border:1px solid #dfe4ec;border-radius:9px;padding:13px 14px;font-size:14px;outline:none}
+    .filters{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .filter{border:1px solid var(--border);padding:8px 11px;border-radius:8px;background:#fff;color:#586477;font-size:12px}
+    .hero-image{height:370px;border-radius:24px;background:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85') center/cover;box-shadow:0 20px 45px #102f5a22}
+    .stats{margin-top:-5px;position:relative}
+    .stats-inner{background:var(--blue);color:#fff;border-radius:14px;padding:18px 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:15px;box-shadow:0 12px 30px #123b7630}
+    .stat{border-right:1px solid #ffffff35;padding-right:15px}.stat:last-child{border:0}
+    .stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:#d8e5f7}
+    section{padding:42px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .section-head h2{font-size:24px}.section-head a{font-size:13px;color:var(--blue);font-weight:800}
+    .categories{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+    .cat{padding:22px 8px;text-align:center;border:1px solid var(--border);border-radius:12px;background:#fff;transition:.2s}
+    .cat:hover{transform:translateY(-3px);box-shadow:0 10px 25px #173c7612}
+    .cat .icon{font-size:28px;margin-bottom:9px}.cat b{font-size:12px}
+    .college-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
+    .college-img{height:120px;background-position:center;background-size:cover}
+    .card-body{padding:13px}.card h3{font-size:14px;margin-bottom:4px}.location{font-size:11px;color:var(--muted);margin-bottom:10px}
+    .rating{font-size:12px;color:#d87800;margin-bottom:8px}.fees{font-weight:800;font-size:13px;margin-bottom:11px}
+    .outline{width:100%;padding:9px;border:1px solid #d8e1ef;background:#fff;color:var(--blue);font-weight:800;border-radius:7px;cursor:pointer}
+    .courses{background:var(--bg)}.course-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+    .course{background:#fff;border:1px solid var(--border);border-radius:11px;padding:18px 8px;text-align:center}.course b{font-size:13px}.course small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+    .three{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px}
+    .panel{border:1px solid var(--border);border-radius:14px;padding:20px;background:#fff}.panel h3{margin-bottom:15px}
+    .exam{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}.exam:last-child{border:0}
+    .compare{text-align:center;background:#f3f7ff}.compare-art{font-size:45px;padding:18px}.panel .full{width:100%;margin-top:12px}
+    .news-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}.news-item img{width:68px;height:50px;object-fit:cover;border-radius:7px}.news-item b{font-size:12px;display:block}.news-item small{color:var(--muted);font-size:10px}
+    .cta{background:linear-gradient(100deg,#eaf4ff,#fff5ec);border-radius:16px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{font-size:25px}.cta p{color:var(--muted);margin-top:5px}
+    .articles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.article{border:1px solid var(--border);border-radius:12px;overflow:hidden}.article img{width:100%;height:145px;object-fit:cover}.article-body{padding:13px}.tag{color:var(--orange);font-size:10px;font-weight:800}.article h3{font-size:14px;margin:7px 0}.article small{color:var(--muted);font-size:10px}
+    footer{background:#092851;color:#fff;padding:42px 0 20px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:28px}.footer h3{font-size:13px;margin-bottom:12px}.footer a{display:block;color:#cbd8e9;font-size:12px;margin:8px 0}.footer-brand p{color:#b9c8da;font-size:12px;margin-top:10px;max-width:230px}.copyright{border-top:1px solid #ffffff22;margin-top:28px;padding-top:18px;color:#aebed2;text-align:center;font-size:11px}
+    @media(max-width:950px){nav{display:none}.hero-grid{grid-template-columns:1fr}.hero-image{height:280px}.categories{grid-template-columns:repeat(4,1fr)}.college-grid{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:1fr}.articles{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){h1{font-size:36px}.stats-inner{grid-template-columns:repeat(2,1fr)}.stat{border:0}.categories{grid-template-columns:repeat(2,1fr)}.college-grid{grid-template-columns:1fr}.course-grid{grid-template-columns:repeat(2,1fr)}.articles{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.nav-actions .btn:first-child{display:none}.search-row{flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><div class="logo-mark">🎓</div><div>CollegeAdda.in<small>Find. Compare. Apply.</small></div></a>
+    <nav>
+      <a href="#colleges">Colleges⌄</a><a href="#courses">Courses⌄</a><a href="#exams">Exams⌄</a><a href="#universities">Universities</a><a href="#study">Study Abroad</a><a href="#counselling">Counselling</a><a href="#articles">Articles</a>
+    </nav>
+    <div class="nav-actions"><button class="btn">♡ Compare</button><button class="btn primary">♙ Login / Sign Up</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">YOUR COLLEGE SEARCH STARTS HERE</div>
+      <h1>India's Smartest Way<br>to Find the <span>Right College</span></h1>
+      <p>Search, compare and discover top colleges, courses, fees, placements and reviews — all in one place.</p>
+      <div class="search-box">
+        <div class="tabs"><button class="tab active">🏫 College</button><button class="tab">📚 Course</button><button class="tab">🏛 University</button><button class="tab">✎ Exam</button></div>
+        <div class="search-row"><input id="search" placeholder="Search for Colleges, Courses, Exams, Universities..." /><button class="btn orange" onclick="searchCollege()">Search</button></div>
+        <div class="filters"><span class="filter">Select Course⌄</span><span class="filter">Select Location⌄</span><span class="filter">Select Degree⌄</span></div>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+</section>
+
+<div class="container stats"><div class="stats-inner">
+  <div class="stat"><strong>50,000+</strong><span>Colleges</span></div><div class="stat"><strong>1,000+</strong><span>Universities</span></div><div class="stat"><strong>30,000+</strong><span>Courses</span></div><div class="stat"><strong>10 Lakh+</strong><span>Student Enquiries</span></div>
+</div></div>
+
+<section>
+<div class="container">
+  <div class="section-head"><h2>Explore by Top Categories</h2></div>
+  <div class="categories">
+    <a class="cat"><div class="icon">⚙️</div><b>Engineering<br>Colleges</b></a><a class="cat"><div class="icon">👥</div><b>Management<br>Colleges</b></a><a class="cat"><div class="icon">🩺</div><b>Medical<br>Colleges</b></a><a class="cat"><div class="icon">⚖️</div><b>Law<br>Colleges</b></a><a class="cat"><div class="icon">✎</div><b>Design<br>Colleges</b></a><a class="cat"><div class="icon">📊</div><b>Commerce<br>Colleges</b></a><a class="cat"><div class="icon">•••</div><b>More<br>Categories</b></a>
+  </div>
+</div>
+</section>
+
+<section id="colleges">
+<div class="container">
+  <div class="section-head"><h2>Top Colleges in India</h2><a href="#">View All Colleges →</a></div>
+  <div class="college-grid">
+    <div class="card"><div class="college-img" style="background-image:url('https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=600&q=80')"></div><div class="card-body"><h3>Amity University</h3><div class="location">Noida, Uttar Pradesh</div><div class="rating">★ 4.2 (1.2K Reviews)</div><div class="fees">₹2.40 L - 6.20 L</div><button class="outline">View Details</button></div></div>
+    <div class="card"><div class="college-img" style="background-image:url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=600&q=80')"></div><div class="card-body"><h3>Chandigarh University</h3><div class="location">Mohali, Punjab</div><div class="rating">★ 4.3 (960 Reviews)</div><div class="fees">₹1.75 L - 4.50 L</div><button class="outline">View Details</button></div></div>
+    <div class="card"><div class="college-img" style="background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80')"></div><div class="card-body"><h3>Lovely Professional University</h3><div class="location">Phagwara, Punjab</div><div class="rating">★ 4.4 (1.5K Reviews)</div><div class="fees">₹1.60 L - 4.80 L</div><button class="outline">View Details</button></div></div>
+    <div class="card"><div class="college-img" style="background-image:url('https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=600&q=80')"></div><div class="card-body"><h3>Vellore Institute of Technology</h3><div class="location">Vellore, Tamil Nadu</div><div class="rating">★ 4.5 (1.6K Reviews)</div><div class="fees">₹2.10 L - 5.70 L</div><button class="outline">View Details</button></div></div>
+    <div class="card"><div class="college-img" style="background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80')"></div><div class="card-body"><h3>NMIMS University</h3><div class="location">Mumbai, Maharashtra</div><div class="rating">★ 4.2 (880 Reviews)</div><div class="fees">₹2.80 L - 6.50 L</div><button class="outline">View Details</button></div></div>
+  </div>
+</div>
+</section>
+
+<section class="courses" id="courses">
+<div class="container"><div class="section-head"><h2>Find the Right Course for You</h2><a href="#">View All Courses →</a></div>
+<div class="course-grid">
+  <div class="course">👨‍💻<br><b>B.Tech</b><small>6,203 Colleges</small></div><div class="course">🎓<br><b>MBA</b><small>4,512 Colleges</small></div><div class="course">📚<br><b>BBA</b><small>3,482 Colleges</small></div><div class="course">💼<br><b>BCA</b><small>2,105 Colleges</small></div><div class="course">❤️<br><b>MBBS</b><small>1,320 Colleges</small></div><div class="course">🏢<br><b>B.Com</b><small>2,645 Colleges</small></div><div class="course">•••<br><b>More Courses</b><small>Explore Now</small></div>
+</div></div></section>
+
+<section id="exams"><div class="container three">
+  <div class="panel"><h3>Popular Exams</h3><div class="exam">🏫 JEE Main <b>›</b></div><div class="exam">🩺 NEET UG <b>›</b></div><div class="exam">📊 CAT <b>›</b></div><div class="exam">📝 MAT <b>›</b></div><div class="exam">🎓 CUET UG <b>›</b></div><button class="outline full">View All Exams →</button></div>
+  <div class="panel compare"><h3>Compare Colleges</h3><p>Compare up to 3 colleges and choose the best for your future.</p><div class="compare-art">🏫 ⚡ 🏫</div><button class="btn primary full">Compare Now</button></div>
+  <div class="panel"><h3>Latest Admission Updates</h3><div class="news-item"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=200&q=70"><div><b>CUET UG Registration Last Date Extended</b><small>May 12, 2026</small></div></div><div class="news-item"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=200&q=70"><div><b>JEE Advanced Dates Announced</b><small>May 10, 2026</small></div></div><div class="news-item"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=200&q=70"><div><b>Top MBA Colleges Accepting CAT Scores</b><small>May 09, 2026</small></div></div></div>
+</div></section>
+
+<section id="counselling"><div class="container"><div class="cta"><div><div class="eyebrow">FREE SUPPORT</div><h2>Get Free Counselling from Our Experts!</h2><p>Personalized guidance for college selection, admissions and career decisions.</p></div><button class="btn primary" onclick="alert('Counselling form will be connected to your backend.')">Get Free Counselling</button></div></div></section>
+
+<section id="articles"><div class="container"><div class="section-head"><h2>Latest Articles & News</h2><a href="#">View All Articles →</a></div>
+<div class="articles">
+  <article class="article"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"><div class="article-body"><span class="tag">CAREER</span><h3>Top 10 High Paying Engineering Branches in 2026</h3><small>May 10, 2026 · 5 min read</small></div></article>
+  <article class="article"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80"><div class="article-body"><span class="tag">ADMISSION</span><h3>Documents Required for College Admission</h3><small>May 09, 2026 · 4 min read</small></div></article>
+  <article class="article"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80"><div class="article-body"><span class="tag">EXAMS</span><h3>CUET vs JEE vs NEET — Which Exam is Right for You?</h3><small>May 08, 2026 · 6 min read</small></div></article>
+  <article class="article"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"><div class="article-body"><span class="tag">GUIDE</span><h3>How to Choose the Right College After 12th?</h3><small>May 07, 2026 · 4 min read</small></div></article>
+</div></div></section>
+</main>
+
+<footer>
+<div class="container footer"><div class="footer-grid">
+  <div class="footer-brand"><div class="logo" style="color:#fff"><div class="logo-mark">🎓</div>CollegeAdda.in</div><p>Your trusted partner in finding the right college and building your successful future.</p></div>
+  <div><h3>Explore</h3><a>Colleges</a><a>Courses</a><a>Exams</a><a>Universities</a><a>Study Abroad</a></div>
+  <div><h3>Resources</h3><a>Articles</a><a>Admission Updates</a><a>Placement</a><a>College Compare</a><a>Reviews</a></div>
+  <div><h3>For Colleges</h3><a>List Your College</a><a>Advertise With Us</a><a>College Login</a><a>Counsellor Login</a></div>
+  <div><h3>Support</h3><a>Help Center</a><a>Contact Us</a><a>Privacy Policy</a><a>Terms & Conditions</a></div>
+</div><div class="copyright">© 2026 CollegeAdda.in | All Rights Reserved</div></div>
+</footer>
+
+<script>
+function searchCollege(){
+  const q=document.getElementById('search').value.trim();
+  if(!q){alert('Please enter a college, course, university or exam.');return;}
+  alert('Search requested: '+q+'\\nNext step: connect this search box to your college database.');
+}
+</script>
+</body>
+</html>
